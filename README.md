@@ -6,7 +6,14 @@ A set of docs for using Agent Optimization in NeMo Helix 0.6.0
 Intended ordering of the included docs:
 
 1. Home
-2. Get Started
-3. Set Up Agents
-4. Optimize
+2. Get Started (directory)
+  - Set Up
+  - Architecture
+  - NeMo Studio
+3. Set Up Agents (directory)
+  - Observability
+4. Optimize an Agent (directory)
+  - About Optimization
+  - Generate Insights
+  - Run Optimizer
 5. CLI reference
