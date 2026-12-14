@@ -8,6 +8,5 @@ Intended ordering of the included docs:
 1. Home
 2. Get Started
 3. Set Up Agents
-4. Evaluate
-5. Optimize
-6. CLI reference
+4. Optimize
+5. CLI reference
