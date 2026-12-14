@@ -29,6 +29,7 @@ uv venv
 source .venv/bin/activate
 uv pip install "nemo-platform[all]"
 ```
+
 ## Install with source
 
 If you plan to contribute to NeMo Helix, or modify its source code, use the source checkout instead. 
@@ -56,17 +57,17 @@ After installing with either installation method, run the setup wizard.
 nemo setup
 ```
 
-This will take you through a series of interactive prompts. Choose to start services locally, then follow the prompts to connect your model provider and model. 
+This will take you through a series of interactive prompts. Choose to start services locally, then follow the prompts to connect your model provider and model. NeMo Helix uses your connected model for services that require inference (for example, Experimentalist). 
 
 The wizard also offers to install skills for your coding agent, and deploy a demo agent (a simple calculator agent). Neither of these options are required.
 
-Once you've completed setup, check that the services are installed and running:
+Once you've completed setup, check the status of your services:
 
 ```bash
 nemo services status
 ```
 
-As in the following example, you should see Health: as Healthy.
+If your services are installed and running, you should see Health: healthy.
 
 ```bash
 Scope:    1bd25707-8080

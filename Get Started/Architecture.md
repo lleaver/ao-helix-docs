@@ -1,29 +1,38 @@
-# NeMo Helix
+# NeMo Helix Architecture
 
-NeMo Helix runs as a set of services, accessible through CLI, Python SDK or REST APIs, or through the NeMo Studio web UI. It's deliberately designed to be modular, meaning it can be used with all services, or a subset of services, depending on what Helix capabilities you need for your workflow.
+NeMo Helix runs as a set of services. You interact with these services through the command line interface (CLI), Python SDK, REST APIs, or through the NeMo Studio web UI. 
 
-By default, NeMo Helix is installed with all plugins and services included. The following diagram shows the architecture of a NeMo Helix installed with default values:
+## Architecture Diagram
 
-# Architecture Diagram
+The following diagram shows a standard installation of NeMo Helix.
 
 ```text
- Interfaces             Core Functionality                                     External
-┌──────────────────┐   ┌────────────────────────────────────────────────────┐
-│ ┌──────────────┐ │   │ ┌─────────────────────────┐                        │   ┌────────────────────────┐
-│ │ command line │─┼──▶│ │ services:               │  ┌───────────────────┐ │   │ local files, datasets, │
-│ │ interface    │ │   │ │  nemo agents            │  │ files, datasets,  │◀┼──▶│ agent source code,     │
-│ │ (CLI)        │ │   │ │   └ experimentalist ────┼──┼───────────────────┼─┼──▶│ generated markdown     │
-│ └──────────────┘ │   │ │  nemo data-designer     │  │ secrets, entities │ │   └────────────────────────┘
-│ ┌──────────────┐ │   │ │  nemo guardrail         │  └───────────────────┘ │
-│ │ Python SDK / │─┼──▶│ │  nemo auditor           │  ┌───────────────────┐ │   ┌────────────────────────┐
-│ │ REST API     │ │   │ │  nemo anonymizer        │  │ models            │─┼──▶│ cloud-hosted models    │
-│ └──────────────┘ │   │ │  nemo evaluator         │  └───────────────────┘ │   │ local models           │
-│ ┌──────────────┐ │   │ │  nemo customization     │  ┌───────────────────┐ │   └────────────────────────┘
-│ │ NeMo Studio  │─┼──▶│ │  nemo insights          │  │ jobs              │ │
-│ └──────────────┘ │   │ │  nemo safe-synthesizer  │  └───────────────────┘ │
-└──────────────────┘   │ │  nemo intake            │                        │
-                       │ │   └ experiments         │                        │
-                       │ │  nemo iron-swarm        │                        │
-                       │ └─────────────────────────┘                        │
-                       └────────────────────────────────────────────────────┘
+Interfaces                 NeMo Helix                                      External
+┌──────────────────┐      ┌──────────────────────────────────────────────┐
+│                  │      │ Capabilities                                 │
+│ CLI              │      │ ┌──────────────────────────────────────────┐ │
+│                  │      │ │ Agents                                   │ │
+│ Python SDK       │─────▶│ │   └ Experimentalist                      │ │
+│                  │      │ │ Data Designer        Evaluator           │ │
+│ REST APIs        │      │ │ Auditor              Anonymizer          │ │
+│                  │      │ │ Guardrails           Insights / Analyst  │ │
+│ NeMo Studio UI   │      │ │ Customization        Optimization        │ │
+│                  │      │ │ Deployments          Switchyard          │ │
+└──────────────────┘      │ │ Intake                                   │ │
+                          │ │   └ Experiments                          │ │
+                          │ │ Safe Synthesizer*                        │ │
+                          │ └──────────────────────────────────────────┘ │
+                          │                       │                      │
+                          │ Shared services       ▼                      │
+                          │ ┌──────────────────────────────────────────┐ │
+                          │ │ Auth                                     │ │
+                          │ │ Files / datasets    Entities    Secrets  │◀┼──▶ Local files, datasets,
+                          │ │ Jobs                Models               │ │    agent source code, and
+                          │ └──────────────────────────────────────────┘ │    generated artifacts
+                          │                       │                      │
+                          │                       ▼                      │
+                          │ ┌──────────────────────────────────────────┐ │
+                          │ │ Inference Gateway                        │─┼──▶ Cloud-hosted models
+                          │ └──────────────────────────────────────────┘ │    Local model servers
+                          └──────────────────────────────────────────────┘
 ```
