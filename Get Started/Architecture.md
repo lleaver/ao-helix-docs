@@ -9,16 +9,17 @@ The following diagram shows a standard installation of NeMo Helix.
 ```text
 Interfaces                 NeMo Helix                                      External
 ┌──────────────────┐      ┌──────────────────────────────────────────────┐
-│                  │      │ Capabilities                                 │
-│ CLI              │      │ ┌──────────────────────────────────────────┐ │
-│                  │      │ │ Agents                                   │ │
-│ Python SDK       │─────▶│ │   └ Experimentalist                      │ │
-│                  │      │ │ Data Designer        Evaluator           │ │
-│ REST APIs        │      │ │ Auditor              Anonymizer          │ │
-│                  │      │ │ Guardrails           Insights / Analyst  │ │
-│ NeMo Studio UI   │      │ │ Customization        Optimization        │ │
-│                  │      │ │ Deployments          Switchyard          │ │
-└──────────────────┘      │ │ Intake                                   │ │
+│ CLI              │      │ Capabilities                                 │
+│ Python SDK       │─────▶│ ┌──────────────────────────────────────────┐ │
+│ REST APIs        │      │ │ Agents                                   │ │
+│ NeMo Studio UI   │      │ │   └ Experimentalist ─────────────────────┼─┼──▶ Local filesystem
+└──────────────────┘      │ │                                          │ │    • Agent source code
+                          │ │ Data Designer        Evaluator           │ │    • Datasets
+                          │ │ Auditor              Anonymizer          │ │    • Working directories
+                          │ │ Guardrails           Insights / Analyst  │ │    • Reports and artifacts
+                          │ │ Customization        Optimization        │ │
+                          │ │ Deployments          Switchyard          │ │
+                          │ │ Intake                                   │ │
                           │ │   └ Experiments                          │ │
                           │ │ Safe Synthesizer*                        │ │
                           │ └──────────────────────────────────────────┘ │
@@ -26,9 +27,9 @@ Interfaces                 NeMo Helix                                      Exter
                           │ Shared services       ▼                      │
                           │ ┌──────────────────────────────────────────┐ │
                           │ │ Auth                                     │ │
-                          │ │ Files / datasets    Entities    Secrets  │◀┼──▶ Local files, datasets,
-                          │ │ Jobs                Models               │ │    agent source code, and
-                          │ └──────────────────────────────────────────┘ │    generated artifacts
+                          │ │ Files / datasets    Entities    Secrets  │ │
+                          │ │ Jobs                Models               │ │
+                          │ └──────────────────────────────────────────┘ │
                           │                       │                      │
                           │                       ▼                      │
                           │ ┌──────────────────────────────────────────┐ │

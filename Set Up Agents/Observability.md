@@ -52,3 +52,16 @@ Assuming the default BASE_URL of http://127.0.0.1:8080 and WORKSPACE of default,
 | Direct Spans | `http://127.0.0.1:8080/apis/intake/v2/workspaces/default/ingest/spans` | JSON |
 
 Configure your instrumentation or exporter to send the appropriate payload to the matching endpoint. OTLP requires HTTP/protobuf. All other endpoints accept JSON matching their request schemas.
+
+### Querying Traces
+
+To check that traces are successfully being stored in Intake, use NeMo Studio, or send a request to the Intake REST API.
+
+Traces appear in [NeMo Studio](../Get%20Started/NeMo-Studio.md) under the Observability/Traces window. Use the Trace Runs tab to view traces and the Spans tab to view Spans. 
+
+You can also query Intake through your command line using the REST API. The following command assumes the default BASE_URL, http://127.0.0.1:8080, and workspace, default.
+
+```bash
+curl --fail-with-body \
+  "http://127.0.0.1:8080/apis/insights/v2/workspaces/default/insights"
+```
