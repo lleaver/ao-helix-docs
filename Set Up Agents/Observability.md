@@ -10,7 +10,7 @@ Each trace includes one or more spans. A span represents an individual agent act
 
 ## Getting Started with Observability
 
-NeMo Intake ingests traces from your agent. In order to use Intake, you first need to configure your agent to emit traces. 
+NeMo Intake stores traces from your agent. In order to use Intake, you first need to configure your agent to emit traces. 
 
 You can use [NeMo Relay library](https://github.com/nvidia/nemo-relay) with most common agent harnesses. Find instructions for using NeMo Relay in [its documentation](https://docs.nvidia.com/nemo/relay/latest/about-nemo-relay/overview). 
 
@@ -53,15 +53,29 @@ Assuming the default BASE_URL of http://127.0.0.1:8080 and WORKSPACE of default,
 
 Configure your instrumentation or exporter to send the appropriate payload to the matching endpoint. OTLP requires HTTP/protobuf. All other endpoints accept JSON matching their request schemas.
 
-### Querying Traces
+### Viewing Traces
 
-To check that traces are successfully being stored in Intake, use NeMo Studio, or send a request to the Intake REST API.
+To check that traces are successfully being stored in Intake, view traces in NeMo Studio, or use the CLI.
 
 Traces appear in [NeMo Studio](../Get%20Started/NeMo-Studio.md) under the Observability/Traces window. Use the Trace Runs tab to view traces and the Spans tab to view Spans. 
 
-You can also query Intake through your command line using the REST API. The following command assumes the default BASE_URL, http://127.0.0.1:8080, and workspace, default.
+![NeMo Studio Traces Window](../assets/studio_traces_empty.png)
+
+You can also use the `nemo intake` CLI command to print a list of trace names (and what workspace they are stored in.)
 
 ```bash
-curl --fail-with-body \
-  "http://127.0.0.1:8080/apis/insights/v2/workspaces/default/insights"
+nemo intake traces list
+```
+
+If traces are being successfully ingested, you will see a table like the following:
+
+```text
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ name           ┃ workspace ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ LangGraph      │ default   │
+│ LangGraph      │ default   │
+│ method.analyze │ default   │
+│ LangGraph      │ default   │
+└────────────────┴───────────┘
 ```
