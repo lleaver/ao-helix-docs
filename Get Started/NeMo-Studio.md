@@ -1,6 +1,6 @@
 # NeMo Studio
 
-NeMo Studio is one of four interfaces through which you can use NeMo Helix's capabilities. 
+NeMo Studio is one of four interfaces through which you can use NeMo Helix's capabilities. Not every capapability is accessible through NeMo Studio; for some functions, you will need to use the CLI, SDK, or REST APIs.
 
 NeMo Studio is a graphical user interface (GUI) that runs in your local web browser. Running `nemo setup` sets up NeMo Studio automatically, along with the rest of Helix's services. 
 

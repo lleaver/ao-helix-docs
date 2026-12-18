@@ -17,7 +17,7 @@ The recommended workflow is to run the Analyst, and then the Experimentalist. Th
   Analyst ───▶ Insight ───────▶│ Eval Author ───▶ Eval suite     │
                                │                      │          │
                                │                      ▼          │
-                               │ Agent code ───▶ Optimizer     │
+                               │ Agent code ───▶ Optimizer       │
                                │                      │          │
                                └──────────────────────┼──────────┘
                                                       ▼
