@@ -3,29 +3,135 @@
 The Experimentalist runs an evaluation and optimization loop that evaluates and makes changes to your open-source agent harness to improve its performance.
 
 The Experimentalist has two modes.
-- Insight-driven: You generate Insights with the [Analyst](../Optimize%20and%20Agent/Analyze-Traces.md). The Experimentalist takes an Insight of your choice as input, along with your agent's source code. It uses the eval-author tool to generate an evaluation dataset based on the chosen Insight. Then, it runs the optimization loop.
-- Dataset-driven: You create your own evaluation dataset. The Experimentalist takes an Insight as input, along with your agent's source code. Then, it runs the optimization loop.
+- Insight-driven: You generate Insights with the [Analyst](../Optimize%20and%20Agent/Analyze-Traces.md). The Experimentalist takes an Insight of your choice as input, along with your agent's source code. It uses the eval-author tool to generate a set of Harbor tasks for evaluation based on the chosen Insight. Then, it runs the optimization loop.
+- Dataset-driven: You create your own evaluation set of Harbor tasks. The Experimentalist runs the optimization loop using your dataset.
 
-
+[insert diagram here]
 
 ## Prerequisites
 
-agent: <name>
-  task_template: ./path/to/task_template
-  datasets:
-    train: ./path
-    validation: ./path
+The Experimentalist requires an `optimizer.yaml` specification file to configure your job in the directory where you'll run the Experimentalist. If you previously ran the Analyst, you can reuse the `optimizer.yaml` file you created for that run if you add the additional required fields.
+
+The minimal `optimizer.yaml` required to run the Experimentalist looks like:
+
+```yaml
+agent: <agent name>
+agent_source: ./path/to/agent
+task_template: ./path/to/task_template
+datasets:
+  train: ./path/to/training_split
+  validation: ./path/to/validation_split
+```
+
+Let's take a look at each of these elements in more detail.
+
+1. `agent` is the name you want to use to identify your agent. In Insight-Driven mode, the agent name must match the agent name in the selected Insight.
+
+2. `agent_source` is the path to a directory containing your agent's source code.
+
+In addition to your agent's souce code, this directory must also contain a `harbor_wrapper.py` file, which is the adapter that tells Harbor how to run your agent during an evaluation. `harbor_wrapper.py` must define an agent class that wraps Harbor's BaseAgent, and defines four functions: `name()`, `version()`, `setup()`, and `run()`.
+
+The basic structure of this file should look like the following:
+
+```python
+from pathlib import Path
+from harbor.agents.base import BaseAgent
+from harbor.environments.base import BaseEnvironment
+from harbor.models.agent.context import AgentContext
+
+
+class WrappedAgent(BaseAgent):
+    @staticmethod
+    def name() -> str:
+        # Returns agent name
+        return "agent-name"
+
+    def version(self):
+        # Returns version number (can be none)
+        return None
+
+    async def setup(self, environment: BaseEnvironment):
+        # Uploads agent source code to the environment
+        await environment.upload_file("agent.py", "agent_tools.py")
+
+    async def run(self, instruction, environment: BaseEnvironment, context: AgentContext,) -> None:
+        result = await environment.exec(
+            f"python agent.py --prompt {instruction} > /tmp/answer.txt"
+        )
+```
+
+For a complete `harbor_wrapper.py` example, see [Harbor Wrapper](Harbor-Wrapper-Example.txt).
+
+For additional information, consult the [Harbor documentation](https://docs.harborframework.com/agents/custom-agents#external-agent).
+
+3. `task_template` is the path to a directory containing a Harbor task template. (Harbor)[https://www.harborframework.com/] is a framework for agent evaluations. It requires tasks to be organized in a particular format. With Insight-Driven Optimization, the eval-author tool uses the template to generate an evaluation dataset with tasks in the correct Harbor format.
+
+The structure of a Harbor task looks like:
+
+```text
+task-template/
+├── instruction.md         # Task instructions
+├── task.toml              # Configuration and metadata
+├── environment/
+│   └── Dockerfile         # Container definition
+├── solution/
+│   └── solve.sh           # Solution script
+└── tests/
+    ├── test_outputs.py    # Pytest unit tests
+    └── test.sh            # Test verification script
+```
+
+Harbor is installed as part of NeMo Helix's `nemo-platform[all]` installation. Use the following Harbor CLI command to generate an empty task:
+
+```bash
+harbor task init task-template
+```
+
+This command will prompt you to choose a value for "Organization." This value becomes the first part of the task name, <organization>/task-template. Any organization name works. 
+
+If the task template is successfully created, you'll see an output like the following:
+
+```bash
+Organization: none
+✓ Task initialized in task-template
+Next steps:
+- Add your instruction to: task-template/instruction.md
+- Define the environment by implementing the Dockerfile: task-template/environment/Dockerfile
+- Use the test script to generate a reward: task-template/tests/test.sh
+- Fill out the solution: task-template/solution/solve.sh
+```
+
+4. `datasets.train` and `datasets.validation` are paths to the training and validation splits of your evaluation dataset. These should both be directories.
+
+For Insight-Driven Optimization, each directory can be left empty. The eval-author tool will automatically create Harbor tasks. Optionally, you can also write your own Harbor tasks inside each directory. In this case, eval-author will use your chosen Insight to add additional metrics to the task's verifiers.
+
+For Dataset-Driven Optimization, create a complete evaluation dataset, split into training and validation. For detailed instructions about creating Harbor tasks, see the [Harbor Documentation](https://docs.harborframework.com/tutorials/create-a-task).
 
 ## Running the Experimentalist
 
-Before running a job, use the following command to check that all components are accessible. 
+Before running a job, use the following command to check that all components are accessible. This command runs in Dataset-Driven mode by default, meaning it checks for a full evaluation set; to run in Insight-Driven mode, use the `--insight` flag with an insight ID.
 
 ```bash
 nemo agents experimentalist doctor
 ```
 
-The `doctor` command checks that you have configured a default and fast model, that NeMo Helix is reachable, and that you have created an optimizer.yaml.
+The `doctor` command checks that all items required for the run are present and accessible. 
+
+For **Insight-Driven Optimization**, run:
 
 ```bash
-nemo agents experimentalist run
+nemo agents experimentalist run --insight <insight-id>
 ```
+
+where <insight> is either the path to a local `insights.yaml` file containing the Insight you want to use, or an Insight ID.
+
+
+For **Dataset-Driven Optimization**, run:
+
+```bash
+nemo agents experimentalist run --no-insight
+```
+
+TIP: Experimentalist runs can take multiple hours to complete. Try running Experimentalist in a tmux session to avoid interrupting runs.
+
+The results of a run are written to `.nemo-optimizer/experiments/<timestamp>-<id>/`. Under this directory, the `eval-and-optimize/` directory contains outputs from the run. 

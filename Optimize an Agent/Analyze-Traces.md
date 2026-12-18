@@ -1,6 +1,6 @@
 # Analyze Traces and Extract Insights with Analyst
 
-Analyst reviews agent traces and metadata stored in NeMo Intake to extract Insights about your agent's performance and failure patterns. 
+The Analyst reviews agent traces and metadata stored in NeMo Intake to extract Insights about your agent's performance and failure patterns. 
 
 ```text
 +-----------------------+          +---------------------------------+        +--------------------------+
@@ -17,12 +17,11 @@ Analyst reviews agent traces and metadata stored in NeMo Intake to extract Insig
 
 ## Prerequisites
 
-Before running Analyst, you'll need a set of traces stored in [NeMo Intake](../Set%20Up%20Agents/Observability.md). These traces should be generated with representative prompts, so that you can measure your agent's performance on real user tasks. If possible, use traces from a production deployment of your agent. 
+Before running the Analyst, you'll need a set of traces stored in [NeMo Intake](../Set%20Up%20Agents/Observability.md). These traces should be generated with representative prompts, so that you can measure your agent's performance on real user tasks. If possible, use traces from a production deployment of your agent. 
 
 An optional Ethos.md provides the Analyst information about your agent's intended behavior. The Analyst does not require this file, but completing it may result in more targeted Insights. To view the structure of an Ethos.md file, see [Ethos Structure](Ethos-Structure.txt).
 
-The Analyst requires an `optimizer.yaml` specification file to configure your job.
-Create an `optimizer.yaml` file in the directory where you’ll run the Analyst. The minimal `optimizer.yaml` required to run the Analyst sets `agent` to the `agent-name` used to identify your agent traces in NeMo Intake.
+The Analyst requires an `optimizer.yaml` specification file to configure your job. Create an `optimizer.yaml` file in the directory where you’ll run the Analyst. The minimal `optimizer.yaml` required to run the Analyst sets `agent` to the `agent-name` used to identify your agent traces in NeMo Intake.
 
 ```yaml
 agent: <agent-name>
