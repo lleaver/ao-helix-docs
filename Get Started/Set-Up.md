@@ -6,14 +6,21 @@ Before setting up NeMo Helix, check that your system meets the following specifi
 
 ## Prerequisites
 
-* macOS or Linux
+* macOS on Apple silicon (M1 or later), or Linux (x86_64 or ARM64)
 * Python 3.12 or 3.13
 * 16 GB available disk space and 8 GB RAM
 * Docker installed and running for local services
 * An API key for a supported model provider such as NVIDIA Build, OpenAI, Anthropic, or Google Gemini. You can also use a running local Ollama instance without an API key.
 
 
-## Install with PyPi
+## Install NeMo Helix
+
+There are multiple ways to install NeMo Helix. Choose the method that makes most sense for your infrastructure and intended use.
+
+- Quickest path: Install with PyPI
+- For contributors: Install from source
+
+### Install with PyPI
 
 The simplest way to install NeMo Helix is through PyPI, using the pip tool.
 In your terminal, run the following command: 
@@ -22,17 +29,27 @@ In your terminal, run the following command:
 pip install "nemo-platform[all]"
 ```
 
+To install a specific version, use `nemo-platform[all]==#`. For example, `pip install "nemo-platform[all]==0.6.0"`
+
+In externally managed environments, you'll need to create a virtual environment before installing with pip. To do that, use venv:
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install "nemo-platform[all]"
+```
+
 Optionally, for a faster install, create a local python environment and then use the uv tool:
 
 ```bash
-uv venv
+uv venv --python 3.13
 source .venv/bin/activate
 uv pip install "nemo-platform[all]"
 ```
 
-## Install with source
+### Install from source
 
-If you plan to contribute to NeMo Helix, or modify its source code, use the source checkout instead. 
+If you plan to contribute to NeMo Helix, or modify its source code, use the source checkout. 
 
 This installation method requires additional packages: 
 * [Git](https://git-scm.com/)
@@ -57,9 +74,9 @@ After installing with either installation method, run the setup wizard.
 nemo setup
 ```
 
-This will take you through a series of interactive prompts. Choose to start services locally, then follow the prompts to connect your model provider and model. NeMo Helix uses your connected model for services that require inference (for example, Experimentalist). 
+This will take you through a series of interactive prompts. Choose to start services locally, then follow the prompts to connect your model provider and models. NeMo Helix uses your connected models for services that require inference (for example, Experimentalist). The default model is used for reasoning tasks, while the fast model is used for summarizing and scoring tasks.
 
-The wizard also offers to install skills for your coding agent, and deploy a demo agent (a simple calculator agent). Neither of these options are required.
+The wizard also offers to install skills for your coding agent, and deploy a demo agent (a simple calculator agent). Neither of these options is required.
 
 Once you've completed setup, check the status of your services:
 
@@ -76,8 +93,10 @@ Mode:     background
 Address:  127.0.0.1:8080
 Uptime:   25h32m20s
 Health:   healthy
-Log:      /home/user/.local/state/nmp/instances/[1bd25707-8080]/services.log
+Log:      /home/user/.local/state/nmp/instances/1bd25707-8080/services.log
 ```
+
+For more information about the `nemo services` command, run `nemo services --help` in your command line, or visit the [CLI Reference.](../CLI-Reference.md)
 
 ## Next Steps
 * Navigate to the [Architecture](Architecture.md) page to understand NeMo Helix's architecture.

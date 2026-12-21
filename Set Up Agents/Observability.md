@@ -6,8 +6,6 @@ NeMo Intake stores behavior in units called agent traces. Each trace represents 
 
 Each trace includes one or more spans. A span represents an individual agent action that occurs during a trace. For example, a trace might cover the agent's full set of actions when responding to the query, "what is NeMo Helix?" A span might cover one of those actions, such as the agent's web search for the phrase "NeMo Helix."
 
-[todo: add example]
-
 ## Getting Started with Observability
 
 NeMo Intake stores traces from your agent. In order to use Intake, you first need to configure your agent to emit traces. 
@@ -22,7 +20,7 @@ NeMo Intake can ingest traces in the following formats:
 | Chat Completions | Captured OpenAI-compatible model requests and responses. Each record represents one model interaction| When full agent tracing is unavailable | no |
 | Direct Spans | Normalized JSON spans, including historical imports from MLflow, LangSmith, Phoenix, and Braintrust | When you have existing telemetry in a third-party format | not by default |
 
-Agent Optimization with Analyst and Experimentalist requires traces with an `agent_name` field. ATIF format populates this field automatically. OTLP and Direct Spans require an explicitly configured `gen_ai.agent.name`, `llm.agent.name`, or `agent.name` attribute, which Intake then automatically maps to `agent_name`. Chat Completions does not populate this field and is not suitable for use with Analyst.
+Note: The Analyst, part of the [Agent Optimization workflow](../Optimize%20an%20Agent/About-Optimization.md), can only use traces with an `agent_name` field. ATIF format populates this field automatically. OTLP and Direct Spans require an explicitly configured `gen_ai.agent.name`, `llm.agent.name`, or `agent.name` attribute, which Intake then automatically maps to `agent_name`. Chat Completions does not populate this field and is not suitable for use with Analyst.
 
 ## Ingesting Traces with NeMo Intake
 

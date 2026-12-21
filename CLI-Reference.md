@@ -1,12 +1,14 @@
 # Using the NeMo Helix CLI
 
 The NeMo Helix command line interface (CLI) uses the following format: 
-nemo [GLOBAL OPTIONS] COMMAND [ARGS]...
+`nemo [GLOBAL OPTIONS] COMMAND [ARGS]...`
 
 For example, to list workspaces in JSON format, run:
+```bash
 nemo --output-format json workspaces list
+```
 
-Add --help after a command or subcommand to see its options. nemo --help displays all available commands. 
+Add `--help` after a command or subcommand to see its options. `nemo --help` displays all available commands. 
 
 ## Available Global Options:
   --base-url <BASE_URL>
@@ -28,7 +30,7 @@ Add --help after a command or subcommand to see its options. nemo --help display
       Disable anonymous usage telemetry for this invocation.
 
 
-## Available Commands
+## Available Top-Level Commands
 Setup:
   nemo setup             Set up NeMo Platform: connect or start services, configure a provider, install skills.
   nemo auth              Manage authentication for NeMo Platform.
@@ -60,4 +62,20 @@ Functions:
   nemo safe-synthesizer  Plugin commands for safe-synthesizer.
   nemo experiments       Manage experiments.
   nemo intake            Intake operations.
-  nemo iron-swarm        Plugin commands for iron-swarm.
+
+## Full Reference (for Agent Optimization)
+
+### nemo setup
+### nemo services
+### nemo files
+### nemo inference
+### nemo jobs
+### nemo models
+### nemo secrets
+### nemo workspaces
+### nemo chat
+### nemo docs
+### nemo wait
+### nemo agents
+### nemo insights
+### nemo intake

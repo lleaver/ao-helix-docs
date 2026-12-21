@@ -38,3 +38,13 @@ Interfaces                 NeMo Helix                                      Exter
                           └──────────────────────────────────────────────┘
 ```
 
+## Interfaces
+
+Users interact with NeMo Helix's capabilites through four interfaces: the CLI, the Python SDK, REST APIs, or through the NeMo Studio web UI. The following table explains when and how to use each interface.
+
+| Interface | Best For | More Information | 
+| :--- | :--- | :--- | 
+| CLI | Using NeMo Helix through your command line | None | [CLI Reference](../CLI-Reference.md) |
+| Python SDK | Calling NeMo Helix services from your own Python code | Analyst, Experimentalist | |
+| REST APIs | Integrating NeMo Helix with other systems or languages | |
+| NeMo Studio | Browsing, configuring and inspecting resources visually | [NeMo Studio](./NeMo-Studio.md)

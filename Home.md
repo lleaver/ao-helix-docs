@@ -10,13 +10,11 @@ NeMo Helix runs as a set of services on your infrastructure. After deployment, u
 
 [Understand NeMo Helix's architecture.](/Get%20Started/Architecture.md)
 
-# Common Workflows
+# Common Tasks
 
-Register an existing agent with NeMo Helix.
+[Set up observability for an existing agent.](./Set%20Up%20Agents/Observability.md)
 
-[Set up observability for an existing agent.](Observability.md)
-
-[Optimize an existing agent.](About-Optimization.md)
+[Optimize an existing agent.](./Optimize%20an%20Agent/About-Optimization.md)
 
 [More workflows exist in NeMo Helix. These docs describe Agent Optimization only.]
 
