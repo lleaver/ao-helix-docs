@@ -60,8 +60,10 @@ cat .nemo-optimizer/insights.yaml
 ```
 
 You can also view Insights with NeMo Studio, by clicking on the Insights tab.
-
-![NeMo Studio Insights Window](../assets/studio_insights.png)
+<p>
+  <img src="../assets/studio-insights-example.png" width="49%" alt="Traces page" />
+  <img src="../assets/studio-insights-populated.png" width="49%" alt="Insights page" />
+</p>
 
 Insights can also be accessed using the REST API. The following command uses the default BASE_URL, "http://127.0.0.1:8080", and WORKSPACE, "default".
 

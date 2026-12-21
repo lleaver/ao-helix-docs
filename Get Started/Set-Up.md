@@ -17,8 +17,8 @@ Before setting up NeMo Helix, check that your system meets the following specifi
 
 There are multiple ways to install NeMo Helix. Choose the method that makes most sense for your infrastructure and intended use.
 
-- Quickest path: Install with PyPI
-- For contributors: Install from source
+- For most users: [Install with PyPI](#install-with-pypi)
+- For contributors: [Install from source](#install-from-source)
 
 ### Install with PyPI
 
@@ -29,7 +29,7 @@ In your terminal, run the following command:
 pip install "nemo-platform[all]"
 ```
 
-To install a specific version, use `nemo-platform[all]==#`. For example, `pip install "nemo-platform[all]==0.6.0"`
+To install a specific version, use `nemo-platform[all]==<version>`. For example, `pip install "nemo-platform[all]==0.6.0"`
 
 In externally managed environments, you'll need to create a virtual environment before installing with pip. To do that, use venv:
 
@@ -39,7 +39,7 @@ source .venv/bin/activate
 pip install "nemo-platform[all]"
 ```
 
-Optionally, for a faster install, create a local python environment and then use the uv tool:
+Optionally, for a faster install, create a virtual environment and then use the uv tool:
 
 ```bash
 uv venv --python 3.13
