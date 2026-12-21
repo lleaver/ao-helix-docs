@@ -59,16 +59,18 @@ If you specified an output file, open that file to view your generated Insights.
 cat .nemo-optimizer/insights.yaml
 ```
 
-You can also view Insights with NeMo Studio, by clicking on the Insights tab.
-<p>
-  <img src="../assets/studio-insights-example.png" width="49%" alt="Traces page" />
-  <img src="../assets/studio-insights-populated.png" width="49%" alt="Insights page" />
-</p>
-
-Insights can also be accessed using the REST API. The following command uses the default BASE_URL, "http://127.0.0.1:8080", and WORKSPACE, "default".
+Insights can also be accessed using the **REST API**. The following command uses the default BASE_URL, "http://127.0.0.1:8080", and WORKSPACE, "default".
 
 ```bash
 curl --fail-with-body \
   "http://127.0.0.1:8080/apis/insights/v2/workspaces/default/insights"
 ```
 This prints Insights in your command line, in JSON format.
+
+You can also view Insights with **NeMo Studio**, by clicking on the Insights tab.
+
+![NeMo Studio Insights Window](../assets/studio_insights.png)
+
+Insights will automatically appear in the window as they are generated. Clicking on an Insight opens a window with additional information about that Insight.
+
+![NeMo Studio Insights Window](../assets/studio-insight-example.png)

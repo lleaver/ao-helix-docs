@@ -1,12 +1,45 @@
 # Run the Optimization Loop with Experimentalist
 
-The Experimentalist runs an evaluation and optimization loop that evaluates and makes changes to your open-source agent harness to improve its performance.
+The Experimentalist runs an evaluation and optimization loop that evaluates and makes changes to your agent harness' source code to improve your agent's performance.
 
 The Experimentalist has two modes.
-- Insight-driven: You generate Insights with the [Analyst](../Optimize%20an%20Agent/Analyze-Traces.md). The Experimentalist takes an Insight of your choice as input, along with your agent's source code. It uses the eval-author tool to generate a set of Harbor tasks for evaluation based on the chosen Insight. Then, it runs the optimization loop.
-- Dataset-driven: You create your own evaluation set of Harbor tasks. The Experimentalist runs the optimization loop using your dataset.
+- **Insight-driven:** You generate Insights with the [Analyst](../Optimize%20an%20Agent/Analyze-Traces.md). The Experimentalist takes an Insight of your choice as input, along with your agent's source code. It uses the eval-author tool to generate a set of Harbor tasks for evaluation based on the chosen Insight. Then, it runs the optimization loop.
+- **Dataset-driven:** You create your own evaluation set of Harbor tasks. The Experimentalist runs the optimization loop using your dataset.
 
-[insert diagram here]
+```text
+        INSIGHT-DRIVEN                      DATASET-DRIVEN
+
+            Insight                       Your Harbor tasks
+               │                                  │
+               ▼                                  │
+          Eval Author                             │
+               │                                  │
+               ▼                                  │
+       Generated Harbor tasks                     │
+               │                                  │
+               └────────────────┬─────────────────┘
+                                │
+                                ▼
+                       Optimization loop ◀─────── Original agent source code
+                      ┌─────────────────────┐
+                      │ Evaluate baseline   │
+                      │         │           │
+                      │         ▼           │
+                      │ Propose changes     │
+                      │         │           │
+                      │         ▼           │
+                      │ Implement changes   │
+                      │         │           │
+                      │         ▼           │
+                      │ Evaluate candidates │
+                      │         │           │
+                      │    Repeat as needed │
+                      └─────────┬───────────┘
+                                │
+                                ▼
+                      Improved agent source code
+                      (and evaluation results)
+```
 
 ## Prerequisites
 
