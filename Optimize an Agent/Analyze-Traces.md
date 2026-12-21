@@ -73,4 +73,4 @@ You can also view Insights with **NeMo Studio**, by clicking on the Insights tab
 
 Insights will automatically appear in the window as they are generated. Clicking on an Insight opens a window with additional information about that Insight.
 
-![NeMo Studio Insights Window](../assets/studio-insight-example.png)
+![NeMo Studio Insights Window](../assets/studio-insights-populated.png)
