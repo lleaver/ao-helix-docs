@@ -26,7 +26,8 @@ The recommended workflow is to run the Analyst, and then run the Experimentalist
 
 You can also skip the Analyst step and run the Experimentalist in dataset-driven mode. This requires you to create your own training and validation evaluation datasets in Harbor format to use in the optimization loop.
 
-TIP: The Experimentalist uses [Harbor](https://docs.harborframework.com/), an open-source framework, to evaluate your agent during the optimization loop. More details about how Harbor is used are included in the [Experimentalist](./Optimize.md) page.
+> [!TIP]
+> The Experimentalist uses [Harbor](https://docs.harborframework.com/), an open-source framework, to evaluate your agent during the optimization loop. More details about how Harbor is used are included in the [Experimentalist](./Optimize.md) page.
 
 ## Get Started with Agent Optimization
 

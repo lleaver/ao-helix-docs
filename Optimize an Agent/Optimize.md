@@ -60,7 +60,10 @@ Let's take a look at each of these elements in more detail.
 
 1. `agent` is the name you want to use to identify your agent. In Insight-driven mode, the agent name must match the agent name in the selected Insight.
 
-2. `agent_source` is the path to a directory containing your agent's source code.
+2. `agent_source` is the path to a directory, or a URL to a Git repository, containing your agent's source code. 
+
+> [!TIP]
+> If `agent_source` is a Git repository URL, the Experimentalist creates a draft pull request with the improved agent code by default.
 
 In addition to your agent's source code, this directory must also contain a `harbor_wrapper.py` file, which is the adapter that tells Harbor how to run your agent during an evaluation. `harbor_wrapper.py` must define an agent class that wraps Harbor's BaseAgent, and defines four functions: `name()`, `version()`, `setup()`, and `run()`.
 
@@ -163,6 +166,35 @@ For **dataset-driven optimization**, run:
 nemo agents experimentalist run --no-insight
 ```
 
-TIP: Experimentalist runs can take multiple hours to complete. Try running Experimentalist in a tmux session to keep runs from getting interrupted.
+> [!TIP]
+> Experimentalist runs can take multiple hours to complete. Try running Experimentalist in a tmux session to avoid interrupting runs. 
+
+## Using Experimentalist Output
 
 The results of a run are written to `.nemo-optimizer/experiments/<timestamp>-<id>/`. Under this directory, the `eval-and-optimize/` directory contains outputs from the run. 
+
+The run directory has the following structure:
+
+```text
+.nemo-optimizer/experiments/<timestamp>-<id>/
+├── <winning agent files>          # Copy of the improved agent's code
+└── eval-and-optimize/
+    ├── OPTIMIZATION.md            # Final report: start here
+    ├── run.json                   # Run state, including the winning agent
+    ├── source-agent/              # Copy of your original agent code
+    ├── agents/
+    │   ├── agent-0/               # Agent code with no modifications (baseline)
+    │   ├── agent-1/               # Agent code with suggested modification
+    │   └── ...
+    ├── candidates/
+    │   └── <candidate-id>.json    # Metadata and scores for each candidate
+    ├── analysis/
+    │   ├── round-0.md             # Failure analysis for each round
+    │   ├── round-0-goal.json      # Goal tree used for trajectory scoring
+    │   └── ...
+    ├── results/
+    │   └── <agent>-<split>/       # Harbor evaluation output per candidate and split
+    └── eval_author/               # Generated Harbor tasks (created in insight-driven mode)
+```
+
+Start with `eval-and-optimize/OPTIMIZATION.md` which contains a summary of the Experimentalist run and information about the improved agent. 
