@@ -2,7 +2,7 @@
 
 The below table is copied from the output of the `nemo agent context` command (see [CLI Reference](CLI-Reference.md).) The table describes skills available through NeMo Helix that teach your Claude, Codex, Cursor, or Opencode instance to use NeMo Helix on your behalf.
 
-To use skills, first set up NeMo Helix (read the setup instructions at [Set-Up.md](/Get%20Started/Set-Up.md)). Then run the following CLI command:
+To use skills, first set up NeMo Helix (read the setup instructions at [Set-Up.md](Get%20Started/Set-Up.md)). Then run the following CLI command:
 
 ```bash
 nemo skills install --agent <agent> # possible values: claude, codex, cursor, opencode

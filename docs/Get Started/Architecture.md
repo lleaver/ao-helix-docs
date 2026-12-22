@@ -48,3 +48,17 @@ Users interact with NeMo Helix's capabilites through four interfaces: the CLI, t
 | Python SDK | Calling NeMo Helix services from your own Python code | Analyst, Experimentalist | |
 | REST APIs | Integrating NeMo Helix with other systems or languages | |
 | NeMo Studio | Browsing, configuring and inspecting resources visually | [NeMo Studio](./NeMo-Studio.md)
+
+## Shared Services
+
+Shared services provide the infrastructure that all NeMo Helix capabilities rely on, such as storing data, running jobs, and accessing models. Services can be accessed through Interfaces. 
+
+| Service | Used For | CLI command | 
+| :--- | :--- | :--- | 
+| Auth | Authenticating users to a Helix instance. Off by default for local services. | `nemo auth --help` |
+| Files/Datasets | Storing files, such as datasets, inside a Helix instance. | `nemo files --help` |
+| Entities | Storing the records that other services create (workspaces, projects, models, etc) | Not directly exposed to users |
+| Secrets | Storing secrets, such as API keys, securely in a Helix instance. | `nemo secrets --help` |
+| Jobs | Running and tracking jobs in a Helix instance. | `nemo jobs --help` |
+| Models | Registering models, adapters, model providers, and deployments in a Helix instance. | `nemo models --help` |
+| Inference Gateway | Sending inference requests to local or cloud models through one OpenAI-compatible endpoint. | `nemo inference --help` |

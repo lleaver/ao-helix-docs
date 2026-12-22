@@ -29,7 +29,6 @@ In your terminal, run the following command:
 pip install "nemo-platform[all]"
 ```
 
-> [!TIP]
 > To install a specific version, use `nemo-platform[all]==<version>`. For example, `pip install "nemo-platform[all]==0.6.0"`
 
 In externally managed environments, you'll need to create a virtual environment before installing with pip. To do that, use venv:
@@ -53,6 +52,7 @@ uv pip install "nemo-platform[all]"
 If you plan to contribute to NeMo Helix, or modify its source code, use the source checkout. 
 
 This installation method requires additional packages: 
+
 * [Git](https://git-scm.com/)
 * GNU Make
 * a C compiler

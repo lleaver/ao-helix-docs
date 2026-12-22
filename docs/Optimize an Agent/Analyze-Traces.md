@@ -20,6 +20,7 @@ The Analyst reviews agent traces and metadata stored in NeMo Intake to extract I
 Before running the Analyst, you'll need a set of traces stored in [NeMo Intake](../Set%20Up%20Agents/Observability.md). These traces should be generated with representative prompts, so that you can measure your agent's performance on real user tasks. If possible, use traces from a production deployment of your agent. 
 
 An optional ethos file provides the Analyst information about your agent's intended behavior. The Analyst does not require this file, but completing it may result in more targeted Insights. To view the structure of an ethos file, see [Ethos Structure](Ethos-Structure.md). 
+
 - If a `README.md` file is present in the directory, and an `ETHOS.md` file is not present, the Analyst will treat `README.md` as the ethos.
 
 The Analyst requires an `optimizer.yaml` specification file to configure your job. Create an `optimizer.yaml` file in the directory where you’ll run the Analyst. The minimal `optimizer.yaml` required to run the Analyst sets `agent` to the `agent-name` used to identify your agent traces in NeMo Intake.

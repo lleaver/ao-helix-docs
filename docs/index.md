@@ -4,13 +4,13 @@ NeMo Helix is an open-source platform for defining, deploying, evaluating, optim
 
 NeMo Helix runs as a set of services on your infrastructure. After deployment, use services through the command line, through the Python SDK or REST APIs, or through the NeMo Studio web UI.
 
-# Getting Started
+## Getting Started
 
 [Install NeMo Helix and set up services.](Get%20Started/Set-Up.md)
 
 [Understand NeMo Helix's architecture.](Get%20Started/Architecture.md)
 
-# Common Tasks
+## Common Tasks
 
 [Set up observability for an existing agent.](./Set%20Up%20Agents/Observability.md)
 
@@ -18,7 +18,7 @@ NeMo Helix runs as a set of services on your infrastructure. After deployment, u
 
 [More workflows exist in NeMo Helix. These docs describe Agent Optimization only.]
 
-# Reference Pages
+## Reference Pages
 
 [CLI Reference](CLI-Reference.md)
 

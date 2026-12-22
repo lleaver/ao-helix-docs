@@ -3,6 +3,7 @@
 The Experimentalist runs an evaluation and optimization loop that evaluates and makes changes to your agent harness' source code to improve your agent's performance.
 
 The Experimentalist has two modes.
+
 - **Insight-driven:** You generate Insights with the [Analyst](../Optimize%20an%20Agent/Analyze-Traces.md). The Experimentalist takes an Insight of your choice as input, along with your agent's source code. It uses the eval-author tool to generate a set of Harbor tasks for evaluation based on the chosen Insight. Then, it runs the optimization loop.
 - **Dataset-driven:** You create your own evaluation set of Harbor tasks. The Experimentalist runs the optimization loop using your dataset.
 
@@ -62,7 +63,6 @@ Let's take a look at each of these elements in more detail.
 
 2. `agent_source` is the path to a directory, or a URL to a Git repository, containing your agent's source code. 
 
-> [!TIP]
 > If `agent_source` is a Git repository URL, the Experimentalist creates a draft pull request with the improved agent code by default.
 
 In addition to your agent's source code, this directory must also contain a `harbor_wrapper.py` file, which is the adapter that tells Harbor how to run your agent during an evaluation. `harbor_wrapper.py` must define an agent class that wraps Harbor's BaseAgent, and defines four functions: `name()`, `version()`, `setup()`, and `run()`.
@@ -166,7 +166,6 @@ For **dataset-driven optimization**, run:
 nemo agents experimentalist run --no-insight
 ```
 
-> [!TIP]
 > Experimentalist runs can take multiple hours to complete. Try running Experimentalist in a tmux session to avoid interrupting runs. 
 
 ## Using Experimentalist Output

@@ -2,7 +2,7 @@
 
 When running agents in production, you'll want a way to see what your agent is doing, when, and with what tools. NeMo Intake helps you understand your agent's behavior by storing agent actions in a standardized database.
 
-NeMo Intake stores behavior in units called agent traces. Each trace represents an end-to-end agent response to a single user query.
+NeMo Intake stores agent actions in units called agent traces. Each trace represents an end-to-end agent response to a single query.
 
 Each trace includes one or more spans. A span represents an individual agent action that occurs during a trace. For example, a trace might cover the agent's full set of actions when responding to the query, "what is NeMo Helix?" A span might cover one of those actions, such as the agent's web search for the phrase "NeMo Helix."
 
@@ -13,6 +13,7 @@ NeMo Intake stores traces from your agent. In order to use Intake, you first nee
 You can use [NeMo Relay library](https://github.com/nvidia/nemo-relay) with most common agent harnesses. Find instructions for using NeMo Relay in [its documentation](https://docs.nvidia.com/nemo/relay/latest/about-nemo-relay/overview). 
 
 NeMo Intake can ingest traces in the following formats:
+
 | Format | Description | Best For | Contains `agent_name` field |
 | :--- | :--- | :--- | :--- |
 | ATIF | Complete agent trajectories with ordered steps and tool interactions. Used for Harbor evaluations | Recommended for agent optimization and evaluation | yes |
@@ -77,3 +78,7 @@ If traces are being successfully ingested, you will see a table like the followi
 │ LangGraph      │ default   │
 └────────────────┴───────────┘
 ```
+
+### Trace Storage
+
+NeMo Intake uses [ClickHouse](https://clickhouse.com/docs/get-started/about/intro) on the backend to store traces. By default, traces expire at 90 days past their start time. 

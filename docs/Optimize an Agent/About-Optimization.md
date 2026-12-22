@@ -3,6 +3,7 @@
 NeMo Helix's agent optimization workflow is a multi-step workflow that helps you analyze an agent's behavior, then recommend and apply fixes to your agent harness source code.
 
 The agent optimization workflow has two major components:
+
 - **Analyst:** Analyze agent traces to identify Insights, which describe the agent's failure patterns.
 - **Experimentalist:** Run the agent optimization loop to address failure patterns with code changes.
 
@@ -26,7 +27,6 @@ The recommended workflow is to run the Analyst, and then run the Experimentalist
 
 You can also skip the Analyst step and run the Experimentalist in dataset-driven mode. This requires you to create your own training and validation evaluation datasets in Harbor format to use in the optimization loop.
 
-> [!TIP]
 > The Experimentalist uses [Harbor](https://docs.harborframework.com/), an open-source framework, to evaluate your agent during the optimization loop. More details about how Harbor is used are included in the [Experimentalist](./Optimize.md) page.
 
 ## Get Started with Agent Optimization
