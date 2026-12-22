@@ -5,12 +5,12 @@ Below is the expected structure of an ethos:
 ```text
 ---
 schema_version: 1
-name: agent-name
+name: agent_name
 created_timestamp: ISO 8601 creation timestamp
 author: Your name
 ---
 
-# Ethos: agent-name
+# Ethos: agent_name
 
 ## Role
 One-sentence description of the agent's purpose

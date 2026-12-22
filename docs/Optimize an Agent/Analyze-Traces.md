@@ -17,16 +17,16 @@ The Analyst reviews agent traces and metadata stored in NeMo Intake to extract I
 
 ## Prerequisites
 
-Before running the Analyst, you'll need a set of traces stored in [NeMo Intake](../Set%20Up%20Agents/Observability.md). These traces should be generated with representative prompts, so that you can measure your agent's performance on real user tasks. If possible, use traces from a production deployment of your agent. 
+Before running the Analyst, you'll need a set of traces stored in NeMo Intake, in ATIF, OTLP, or Direct Spans format (with an `agent_name` field). For more information about traces in Intake, see [Observability](../Set%20Up%20Agents/Observability.md). If possible, use traces from a production deployment of your agent, so that you can measure your agent's performance on real user tasks. 
 
 An optional ethos file provides the Analyst information about your agent's intended behavior. The Analyst does not require this file, but completing it may result in more targeted Insights. To view the structure of an ethos file, see [Ethos Structure](Ethos-Structure.md). 
 
 - If a `README.md` file is present in the directory, and an `ETHOS.md` file is not present, the Analyst will treat `README.md` as the ethos.
 
-The Analyst requires an `optimizer.yaml` specification file to configure your job. Create an `optimizer.yaml` file in the directory where you’ll run the Analyst. The minimal `optimizer.yaml` required to run the Analyst sets `agent` to the `agent-name` used to identify your agent traces in NeMo Intake.
+The Analyst requires an `optimizer.yaml` specification file to configure your job. Create an `optimizer.yaml` file in the directory where you’ll run the Analyst. The minimal `optimizer.yaml` required to run the Analyst sets `agent` to the `agent_name` used to identify your agent traces in NeMo Intake.
 
 ```yaml
-agent: <agent-name>
+agent: <agent_name>
 ```
 You can also, optionally, include a `workspace: <workspace-name>` field, to specify a workspace other than "default," and `ethos: <path-to-ethos-md>`, to specify an `ETHOS.md` file, in your `optimizer.yaml` file.
 
