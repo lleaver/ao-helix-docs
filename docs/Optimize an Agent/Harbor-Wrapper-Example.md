@@ -1,3 +1,6 @@
+Below is an example of a harbor_wrapper.py file:
+
+```python
 # SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
@@ -116,3 +119,4 @@ class WrappedAgent(BaseAgent):
         }
         if proc.return_code != 0:
             raise RuntimeError(f"Agent process failed with exit code {proc.return_code}: {proc.stderr or proc.stdout}")
+```

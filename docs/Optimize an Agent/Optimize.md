@@ -95,7 +95,7 @@ class WrappedAgent(BaseAgent):
         )
 ```
 
-For a complete `harbor_wrapper.py` example, see [Harbor Wrapper](Harbor-Wrapper-Example.txt).
+For a complete `harbor_wrapper.py` example, see [Harbor Wrapper](Harbor-Wrapper-Example.md).
 
 For additional information, consult the [Harbor documentation](https://docs.harborframework.com/agents/custom-agents#external-agent).
 

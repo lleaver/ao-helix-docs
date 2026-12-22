@@ -29,7 +29,8 @@ In your terminal, run the following command:
 pip install "nemo-platform[all]"
 ```
 
-TIP: To install a specific version, use `nemo-platform[all]==<version>`. For example, `pip install "nemo-platform[all]==0.6.0"`
+> [!TIP]
+> To install a specific version, use `nemo-platform[all]==<version>`. For example, `pip install "nemo-platform[all]==0.6.0"`
 
 In externally managed environments, you'll need to create a virtual environment before installing with pip. To do that, use venv:
 
@@ -76,7 +77,7 @@ nemo setup
 
 This will take you through a series of interactive prompts. Choose to start services locally, then follow the prompts to connect your model provider and models. NeMo Helix uses your connected models for services that require inference (for example, Experimentalist). The default model is used for reasoning tasks, while the fast model is used for summarizing and scoring tasks.
 
-The wizard also offers to install skills for your coding agent, and deploy a demo agent (a simple calculator agent). Neither of these options is required.
+The wizard also offers to install [skills](../Agent-Skills.md) for your coding agent, and deploy a demo agent (a simple calculator agent). Neither of these options is required.
 
 Once you've completed setup, check the status of your services:
 
@@ -100,4 +101,4 @@ For more information about the `nemo services` command, run `nemo services --hel
 
 ## Next Steps
 * Navigate to the [Architecture](Architecture.md) page to understand NeMo Helix's architecture.
-* Navigate to the [Home](../Home.md) page to try out common workflows.
+* Navigate to the [Home](../index.md) page to try out common workflows.

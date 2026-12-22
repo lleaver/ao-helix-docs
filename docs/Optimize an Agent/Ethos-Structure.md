@@ -1,3 +1,8 @@
+Below is the expected structure of an ethos:
+
+[note: if any section can't be answered, write _(none)_ ]
+
+```text
 ---
 schema_version: 1
 name: agent-name
@@ -56,4 +61,4 @@ Planned features not currently implemented
 ## Open Questions
 What remains unresolved?
 
-[note: if any section can't be answered, write _(none)_ ]
+```

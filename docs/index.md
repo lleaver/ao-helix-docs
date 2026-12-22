@@ -6,9 +6,9 @@ NeMo Helix runs as a set of services on your infrastructure. After deployment, u
 
 # Getting Started
 
-[Install NeMo Helix and set up services.](/Get%20Started/Set-Up.md)
+[Install NeMo Helix and set up services.](Get%20Started/Set-Up.md)
 
-[Understand NeMo Helix's architecture.](/Get%20Started/Architecture.md)
+[Understand NeMo Helix's architecture.](Get%20Started/Architecture.md)
 
 # Common Tasks
 
@@ -22,4 +22,4 @@ NeMo Helix runs as a set of services on your infrastructure. After deployment, u
 
 [CLI Reference](CLI-Reference.md)
 
-
+[Agent Skills](Agent-Skills.md)

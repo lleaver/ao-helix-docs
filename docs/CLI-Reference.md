@@ -12,41 +12,28 @@ Add `--help` after a command or subcommand to see its options. `nemo --help` dis
 
 ## Available Global Options:
 
---base-url <BASE_URL>
-* Override the NeMo Helix API base URL for this command
-
---output-format, --output, -f <OUTPUT_FORMAT>
-* Specify an output format for how results are printed. 
-* Possible values: table, json, yaml, markdown, csv, raw, code
-
---no-truncate
-* Don't truncate long values in table/markdown/csv output
-
---timestamp-format <TIMESTAMP_FORMAT>
-* Specify a timestamp format for table/markdown/csv output 
-* Possible values: relative, iso8601
-
---verbose, -v
-* Enable verbose messaging. This only impacts logs that are visible, it doesn't change any data outputs.
-
---agent-mode, -A
-* Enable agent-friendly output mode with extra context for coding agents.
-
---no-telemetry
-* Disable anonymous usage telemetry.
-
+| Option | Description | Values |
+| :--- | :--- | :--- |
+| `--base-url <URL>` | Override the API base URL for this command. | API URL |
+| `--output-format`, `--output`, `-f <FORMAT>` | Choose how results are printed. | `table`, `json`, `yaml`, `markdown`, `csv`, `raw`, `code` |
+| `--no-truncate` | Show full values in table, Markdown, and CSV output. | — |
+| `--timestamp-format <FORMAT>` | Choose the timestamp format in table, Markdown, and CSV output. | `relative`, `iso8601` |
+| `--verbose`, `-v` | Show verbose logs. Does not change data output. | — |
+| `--agent-mode`, `-A` | Include extra context for coding agents. | — |
+| `--no-telemetry` | Disable anonymous usage telemetry. | — |
 
 ## Available Top-Level Commands:
-### Setup
+
+Setup
 
 | Command | Description |
 | :--- | :--- |
-| `nemo setup` | Set up NeMo Platform: connect or start services, configure a provider, install skills. |
-| `nemo auth` | Manage authentication for NeMo Platform. |
-| `nemo services` | Run platform services locally. |
-| `nemo skills` | Install AI agent skill files for Nemo. |
+| `nemo setup` | Set up NeMo Helix: connect or start services, configure a provider, install skills. |
+| `nemo auth` | Manage authentication for NeMo Helix. |
+| `nemo services` | Run Helix services locally. |
+| `nemo skills` | Install AI agent skills for NeMo Helix. |
 
-### Organization
+Resources
 
 | Command | Description |
 | :--- | :--- |
@@ -57,15 +44,13 @@ Add `--help` after a command or subcommand to see its options. `nemo --help` dis
 | `nemo secrets` | Manage secrets. |
 | `nemo workspaces` | Manage workspaces. |
 
-### Capabilities
+Capabilities
 
 | Command | Description |
 | :--- | :--- |
 | `nemo chat` | Start an interactive chat session with a model. |
-| `nemo docs` | Read NeMo Platform documentation. |
-| `nemo wait` | Wait for resources to reach a desired status. |
-| `nemo agent` | Commands for AI agent context and capability discovery. |
-| `nemo plugins` | Commands for plugin discovery. |
+| `nemo agent` | Agent lifecycle management. |
+| `nemo plugins` | View installed plugins. |
 | `nemo agents` | Plugin commands for agents. |
 | `nemo data-designer` | Plugin commands for data-designer. |
 | `nemo guardrail` | Manage guardrails. |
@@ -78,20 +63,18 @@ Add `--help` after a command or subcommand to see its options. `nemo --help` dis
 | `nemo experiments` | Manage experiments. |
 | `nemo intake` | Intake operations. |
 
-## Full Reference (for Agent Optimization)
+Help and Utilities
+
+| Command | Description |
+| :--- | :--- |
+| `nemo docs` | Read NeMo Platform documentation. |
+| `nemo wait` | Wait for resources to reach a desired status. |
+
+## Detailed Command Reference (for Agent Optimization)
 
 ### nemo setup
+*Commands for setting up NeMo Helix.*
 
-### nemo services
-### nemo files
-### nemo inference
-### nemo jobs
-### nemo models
-### nemo secrets
-### nemo workspaces
-### nemo chat
-### nemo docs
-### nemo wait
 ### nemo agents
 ### nemo insights
 ### nemo intake

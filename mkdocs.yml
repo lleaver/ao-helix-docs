@@ -1,0 +1,24 @@
+site_name: Agent Optimization with NeMo Helix
+site_url: https://lleaver.github.io/ao-helix-docs/
+theme:
+  name: material
+  palette:
+    primary: green
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+nav:
+  - Home: index.md
+  - Get Started:
+    - Set Up: Get Started/Set-Up.md
+    - Architecture: Get Started/Architecture.md
+    - NeMo Studio: Get Started/NeMo-Studio.md
+  - Set Up Agents:
+    - Observability: Set Up Agents/Observability.md
+  - Optimize an Agent:
+    - About Optimization: Optimize an Agent/About-Optimization.md
+    - Optimize: Optimize an Agent/Optimize.md
+    - Analyze Traces: Optimize an Agent/Analyze-Traces.md
+  - Agent Skills: Agent-Skills.md
+  - CLI Reference: CLI-Reference.md
