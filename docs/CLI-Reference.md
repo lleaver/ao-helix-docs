@@ -49,7 +49,7 @@ Capabilities
 | Command | Description |
 | :--- | :--- |
 | `nemo chat` | Start an interactive chat session with a model. |
-| `nemo agent` | Agent lifecycle management. |
+| `nemo agent` | AI agent context and capability discovery. |
 | `nemo plugins` | View installed plugins. |
 | `nemo agents` | Plugin commands for agents. |
 | `nemo data-designer` | Plugin commands for data-designer. |
@@ -89,6 +89,23 @@ Help and Utilities
 | `--deploy-agent` / `--no-deploy-agent` | Deploy, or don't deploy, the demo calculator agent. |
 | `--resume` | Retry a setup that was interrupted. |
 | `--ready-timeout <SECONDS>` | How long to wait for the platform to be ready. Default: 240. |
+
+### nemo services
+*Commands for running NeMo Helix services locally.*
+
+| Subcommand | Description |
+| :--- | :--- |
+| `run` | Run services in the foreground. Press Ctrl+C to stop. |
+| `start` | Start services in the background. |
+| `stop` | Stop running services. Add `--force` to stop services that are running in the foreground. |
+| `restart` | Restart services with the same set of services as before. |
+| `status` | Show the status of the services instance for the current directory. |
+| `logs` | Show the last lines of the service log. Use `--path` to print the log file location, or `-n <LINES>` to show more lines. |
+| `ls` | List all service instances on this machine. |
+| `rm` | Remove a stopped instance's directory and logs. |
+| `prune` | Remove all stopped instance directories on this machine. |
+
+`status`, `stop`, `restart`, and `logs` find the instance that was started from the current directory or git repository. Run them from the same place where you started services.
 
 ### nemo agents
 *Commands for managing and using agents within NeMo Helix.*
@@ -216,3 +233,10 @@ Runs optimization experiments to improve an agent.
 | `--filter.agent-name <NAME>` | Show only traces from this agent. Other filters include `--filter.session-id`, `--filter.status`, and `--filter.evaluation-name`. |
 | `--sort <FIELD>` | `started_at` or `-started_at`. |
 | `--page`, `--page-size`, `--all-pages` | Control pagination. |
+
+**`nemo intake ingest <format> create` options**
+
+| Option | Description |
+| :--- | :--- |
+| `--input-file <PATH>` | Path to a JSON file of traces to ingest. Use `-` to read from stdin. |
+| `--workspace <WORKSPACE>` | Workspace to store the traces in. |
